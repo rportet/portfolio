@@ -10,8 +10,8 @@ public partial class LanguageSelector
 {
     private static readonly Language[] Languages =
     [
-        new("fr", "LanguageSelector_CodeFr", "LanguageSelector_NameFr"),
-        new("en", "LanguageSelector_CodeEn", "LanguageSelector_NameEn")
+        new(SupportedCultures.French, "LanguageSelector_CodeFr", "LanguageSelector_NameFr"),
+        new(SupportedCultures.English, "LanguageSelector_CodeEn", "LanguageSelector_NameEn")
     ];
 
     [Inject]
@@ -25,9 +25,9 @@ public partial class LanguageSelector
 
     private static string CurrentCulture => CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
 
-    private static string TargetCulture => CurrentCulture == "en" ? "fr" : "en";
+    private static string TargetCulture => CurrentCulture == SupportedCultures.English ? SupportedCultures.French : SupportedCultures.English;
 
-    private static string CurrentCodeKey => CurrentCulture == "en" ? "LanguageSelector_CodeEn" : "LanguageSelector_CodeFr";
+    private static string CurrentCodeKey => CurrentCulture == SupportedCultures.English ?"LanguageSelector_CodeEn" : "LanguageSelector_CodeFr";
 
     private static string AriaPressed(Language language) => language.Culture == CurrentCulture ? "true" : "false";
 

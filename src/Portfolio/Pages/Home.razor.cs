@@ -9,14 +9,6 @@ namespace Portfolio.Pages;
 
 public partial class Home : IAsyncDisposable
 {
-    private static readonly string[] ObservedSections =
-    [
-        SectionIds.Formation,
-        SectionIds.Experiences,
-        SectionIds.Projects,
-        SectionIds.Contact
-    ];
-
     private IJSObjectReference? module;
     private IJSObjectReference? scrollSpy;
     private DotNetObjectReference<Home>? selfReference;
@@ -40,7 +32,7 @@ public partial class Home : IAsyncDisposable
 
         module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/scrollspy.js");
         selfReference = DotNetObjectReference.Create(this);
-        scrollSpy = await module.InvokeAsync<IJSObjectReference>("observe", selfReference, ObservedSections);
+        scrollSpy = await module.InvokeAsync<IJSObjectReference>("observe", selfReference, SiteSections.All.Select(section => section.Id).ToArray());
 
         if (isDisposed)
         {

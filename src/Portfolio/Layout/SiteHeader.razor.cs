@@ -9,14 +9,6 @@ namespace Portfolio.Layout;
 
 public partial class SiteHeader : IDisposable
 {
-    private static readonly HeaderLink[] Links =
-    [
-        new(SectionIds.Formation, "SiteHeader_NavFormation"),
-        new(SectionIds.Experiences, "SiteHeader_NavExperiences"),
-        new(SectionIds.Projects, "SiteHeader_NavProjects"),
-        new(SectionIds.Contact, "SiteHeader_NavContact")
-    ];
-
     private ElementReference menuButton;
     private bool isMenuOpen;
 
@@ -38,7 +30,7 @@ public partial class SiteHeader : IDisposable
         ActiveSection.OnChange += StateHasChanged;
     }
 
-    private string? AriaCurrent(HeaderLink link) => link.Fragment == ActiveSection.SectionId ? "location" : null;
+    private string? AriaCurrent(SiteSection section) => section.Id == ActiveSection.SectionId ? "location" : null;
 
     private void ToggleMenu() => isMenuOpen = !isMenuOpen;
 
@@ -60,6 +52,4 @@ public partial class SiteHeader : IDisposable
     {
         ActiveSection.OnChange -= StateHasChanged;
     }
-
-    private sealed record HeaderLink(string Fragment, string ResourceKey);
 }

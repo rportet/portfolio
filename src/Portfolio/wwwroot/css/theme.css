@@ -108,6 +108,7 @@
   --rp-card-pad: 1.25rem;
   --rp-space-section: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
   --rp-space-section-next: clamp(2.5rem, 2.273rem + .97vw, 3rem);
+  --rp-scroll-offset: 6rem;
 }
 
 @media (min-width: 992px) {

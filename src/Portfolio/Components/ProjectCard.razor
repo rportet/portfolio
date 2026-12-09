@@ -1,5 +1,5 @@
 <article class="rp-project-card d-flex flex-column h-100">
-    @if (!string.IsNullOrWhiteSpace(Project.Image) && !string.IsNullOrWhiteSpace(Project.ImageAlt?.Value))
+    @if (Project.HasImage)
     {
         <div class="rp-project-card-media ratio ratio-16x9">
             <img class="rp-project-card-image" src="@Project.Image" alt="@Project.ImageAlt.Value" />

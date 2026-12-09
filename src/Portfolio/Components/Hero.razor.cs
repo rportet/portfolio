@@ -16,8 +16,6 @@ public partial class Hero
     [Inject]
     private IStringLocalizer<SharedResource> Loc { get; set; } = default!;
 
-    private string EmailHref => $"mailto:{profile?.Links.Email}";
-
     protected override async Task OnInitializedAsync()
     {
         profile = await Content.GetProfileAsync();

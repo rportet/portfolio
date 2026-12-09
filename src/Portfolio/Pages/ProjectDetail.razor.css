@@ -17,10 +17,6 @@
     overflow-wrap: anywhere;
 }
 
-.rp-project-title:focus-visible {
-    box-shadow: none;
-}
-
 .rp-project-actions {
     gap: .5rem;
     margin-top: 1.5rem;

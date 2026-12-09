@@ -1,7 +1,3 @@
 main {
-    scroll-margin-top: 6rem;
-}
-
-main:focus-visible {
-    box-shadow: none;
+    scroll-margin-top: var(--rp-scroll-offset);
 }

@@ -4,7 +4,7 @@
 {
     <PageTitle>@PageTitleText</PageTitle>
 
-    <a class="rp-project-back" href="#@SectionIds.Projects">@Loc["ProjectDetail_Back"]</a>
+    <a class="rp-project-back" href="#@SiteSections.Projects">@Loc["ProjectDetail_Back"]</a>
 
     <h1 class="rp-project-title">@project.Title.Value</h1>
     <p class="lead">@project.Tagline.Value</p>
@@ -21,7 +21,7 @@
         }
     </div>
 
-    @if (!string.IsNullOrWhiteSpace(project.Image) && !string.IsNullOrWhiteSpace(project.ImageAlt?.Value))
+    @if (project.HasImage)
     {
         <img class="rp-project-image" src="@project.Image" alt="@project.ImageAlt.Value" width="@ImageWidth" height="@ImageHeight" />
     }
@@ -46,7 +46,7 @@
         </ul>
     </section>
 
-    <section id="@SectionIds.Contact" class="rp-section">
+    <section class="rp-section">
         <ContactBlock />
     </section>
 }

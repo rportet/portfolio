@@ -5,9 +5,9 @@
         <a class="rp-logo" href="#top">@Loc["SiteHeader_Logo"]</a>
 
         <nav class="rp-nav d-none d-lg-flex" aria-label="@Loc["SiteHeader_NavLabel"]">
-            @foreach (var link in Links)
+            @foreach (var section in SiteSections.All)
             {
-                <a class="rp-nav-link" href="#@link.Fragment" aria-current="@AriaCurrent(link)">@Loc[link.ResourceKey]</a>
+                <a class="rp-nav-link" href="#@section.Id" aria-current="@AriaCurrent(section)">@Loc[section.NavResourceKey]</a>
             }
         </nav>
 
@@ -21,9 +21,9 @@
     </div>
 
     <nav id="site-menu" class="rp-menu d-lg-none" aria-label="@Loc["SiteHeader_NavLabel"]" hidden="@(!isMenuOpen)">
-        @foreach (var link in Links)
+        @foreach (var section in SiteSections.All)
         {
-            <a class="rp-menu-link" href="#@link.Fragment" aria-current="@AriaCurrent(link)" @onclick="CloseMenuAsync">@Loc[link.ResourceKey]</a>
+            <a class="rp-menu-link" href="#@section.Id" aria-current="@AriaCurrent(section)" @onclick="CloseMenuAsync">@Loc[section.NavResourceKey]</a>
         }
     </nav>
 </header>

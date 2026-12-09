@@ -1,4 +1,3 @@
-using System.Globalization;
 using Microsoft.AspNetCore.Components;
 using Portfolio.Models;
 using Portfolio.Services;
@@ -28,6 +27,4 @@ public partial class EducationTimeline
 
         return step == mostRecent ? "rp-dot-current" : "rp-dot-past";
     }
-
-    private static string MachineDate(DateOnly date) => date.ToString("yyyy-MM", CultureInfo.InvariantCulture);
 }
