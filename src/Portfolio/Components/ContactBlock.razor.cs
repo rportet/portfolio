@@ -9,7 +9,6 @@ namespace Portfolio.Components;
 public partial class ContactBlock
 {
     private Profile? profile;
-    private string email = string.Empty;
     private string emailLocalPart = string.Empty;
     private string emailDomain = string.Empty;
 
@@ -19,16 +18,21 @@ public partial class ContactBlock
     [Inject]
     private IStringLocalizer<SharedResource> Loc { get; set; } = default!;
 
-    private string EmailHref => $"mailto:{email}";
-
     protected override async Task OnInitializedAsync()
     {
         profile = await Content.GetProfileAsync();
-        email = profile.Links.Email;
-
+        var email = profile.Links.Email;
         var atIndex = email.IndexOf('@');
 
-        emailLocalPart = email[..atIndex];
-        emailDomain = email[atIndex..];
+        if (atIndex < 0)
+        {
+            emailLocalPart = email;
+            emailDomain = string.Empty;
+        }
+        else
+        {
+            emailLocalPart = email[..atIndex];
+            emailDomain = email[atIndex..];
+        }
     }
 }

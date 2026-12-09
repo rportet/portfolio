@@ -1,3 +1,5 @@
+using System.Diagnostics.CodeAnalysis;
+
 namespace Portfolio.Models;
 
 public sealed record Project(
@@ -10,4 +12,8 @@ public sealed record Project(
     string? RepositoryUrl,
     string? DemoUrl,
     LocalizedText Context,
-    IReadOnlyList<ProjectHighlight> Highlights);
+    IReadOnlyList<ProjectHighlight> Highlights)
+{
+    [MemberNotNullWhen(true, nameof(Image), nameof(ImageAlt))]
+    public bool HasImage => !string.IsNullOrWhiteSpace(Image) && !string.IsNullOrWhiteSpace(ImageAlt?.Value);
+}

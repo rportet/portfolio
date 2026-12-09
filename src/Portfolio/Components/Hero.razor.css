@@ -26,10 +26,6 @@
     margin-bottom: 1.5rem;
 }
 
-.rp-hero-name:focus-visible {
-    box-shadow: none;
-}
-
 .rp-hero-stack {
     padding: var(--rp-card-pad);
     border-radius: var(--bs-border-radius-xl);

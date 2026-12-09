@@ -16,14 +16,12 @@ builder.Services.AddLocalization();
 
 var host = builder.Build();
 
-const string defaultCulture = "fr";
-
 var js = host.Services.GetRequiredService<IJSRuntime>();
 
 await using (var cultureModule = await js.InvokeAsync<IJSObjectReference>("import", "./js/culture.js"))
 {
     var storedCulture = await cultureModule.InvokeAsync<string?>("getCulture");
-    var culture = CultureInfo.GetCultureInfo(storedCulture is "fr" or "en" ? storedCulture : defaultCulture);
+    var culture = CultureInfo.GetCultureInfo(SupportedCultures.IsSupported(storedCulture) ? storedCulture : SupportedCultures.Default);
 
     CultureInfo.DefaultThreadCurrentCulture = culture;
     CultureInfo.DefaultThreadCurrentUICulture = culture;

@@ -4,11 +4,11 @@
         <li class="rp-step @(step.Compact ? "rp-step-compact" : null)">
             <span class="rp-dot rounded-circle @DotClass(step)" aria-hidden="true"></span>
             <p class="rp-step-date">
-                <time datetime="@MachineDate(step.Start)">@step.Start.Year</time>
+                <time datetime="@DateFormatting.MachineDate(step.Start)">@step.Start.Year</time>
                 @if (step.Start.Year != step.End.Year)
                 {
                     <text>&ndash;</text>
-                    <time datetime="@MachineDate(step.End)">@step.End.Year</time>
+                    <time datetime="@DateFormatting.MachineDate(step.End)">@step.End.Year</time>
                 }
             </p>
             @if (step.Compact)

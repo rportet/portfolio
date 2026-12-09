@@ -5,7 +5,7 @@
             <span class="d-none d-md-inline">@Experience.Badge.Value</span>
         </span>
         <p class="rp-experience-period mb-0">
-            <time datetime="@MachineDate(Experience.Start)">@DisplayDate(Experience.Start)</time> &ndash; <time datetime="@MachineDate(Experience.End)">@DisplayDate(Experience.End)</time>
+            <time datetime="@DateFormatting.MachineDate(Experience.Start)">@DisplayDate(Experience.Start)</time> &ndash; <time datetime="@DateFormatting.MachineDate(Experience.End)">@DisplayDate(Experience.End)</time>
         </p>
     </div>
     <h3 class="rp-experience-title">@Experience.Title.Value</h3>

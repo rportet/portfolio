@@ -28,7 +28,5 @@ public partial class ExperienceCard
         _ => throw new InvalidOperationException($"Unknown experience type '{Experience.Type}'.")
     };
 
-    private static string MachineDate(DateOnly date) => date.ToString("yyyy-MM", CultureInfo.InvariantCulture);
-
     private static string DisplayDate(DateOnly date) => date.ToString("MMM yyyy", CultureInfo.CurrentCulture);
 }
