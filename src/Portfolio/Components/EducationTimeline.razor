@@ -13,7 +13,10 @@
             </p>
             @if (step.Compact)
             {
-                <p class="rp-step-compact-title">@step.Title.Value</p>
+                <div class="rp-step-compact-text">
+                    <p class="rp-step-compact-title">@step.Title.Value</p>
+                    <p class="rp-step-compact-subtitle">@step.Subtitle.Value</p>
+                </div>
             }
             else
             {
