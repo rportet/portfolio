@@ -15,7 +15,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BASE_HREF: /portfolio/
   PUBLISH_DIR: release/wwwroot
 
 jobs:
@@ -32,12 +31,6 @@ jobs:
 
       - name: Publish
         run: dotnet publish src/Portfolio/Portfolio.csproj -c Release -o release
-
-      - name: Rewrite base href
-        uses: SteveSandersonMS/ghaction-rewrite-base-href@5b54862a8831e012d4f1a8b2660894415fdde8ec
-        with:
-          html_path: ${{ env.PUBLISH_DIR }}/index.html
-          base_href: ${{ env.BASE_HREF }}
 
       - name: Setup Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b

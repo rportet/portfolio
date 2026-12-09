@@ -27,7 +27,7 @@ public partial class LanguageSelector
 
     private static string TargetCulture => CurrentCulture == SupportedCultures.English ? SupportedCultures.French : SupportedCultures.English;
 
-    private static string CurrentCodeKey => CurrentCulture == SupportedCultures.English ?"LanguageSelector_CodeEn" : "LanguageSelector_CodeFr";
+    private static string CurrentCodeKey => CurrentCulture == SupportedCultures.English ? "LanguageSelector_CodeEn" : "LanguageSelector_CodeFr";
 
     private static string AriaPressed(Language language) => language.Culture == CurrentCulture ? "true" : "false";
 
