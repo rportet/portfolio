@@ -88,14 +88,14 @@ For any change to configuration, infrastructure, build, deployment or dependenci
 - Never commit directly to `main`. One branch and one pull request per task, kept small.
 - After implementing a task, **stop before committing**: leave the changes uncommitted, list the modified files with a one-line summary each, explain anything non-obvious (why a line exists, which source it comes from), and wait for Rémy's review. Commit only when he explicitly says so, then propose the commit message(s).
 - Never push without explicit approval.
-- Branch names: `feat/…`, `fix/…`, `ci/…`, `docs/…`, `chore/…`.
+- Branch names: `feat/…`, `fix/…`, `refactor/…`, `ci/…`, `docs/…`, `chore/…`.
 - Commit messages in English, following Conventional Commits (`feat:`, `fix:`, `ci:`, `docs:`…).
 - Ask before adding any NuGet package, npm package or third-party GitHub Action.
 - Never commit secrets, personal data other than what is already public on the site, or build output (`bin/`, `obj/`, `release/`).
 
 ## Deployment notes
 
-- The site is currently served at `https://rportet.github.io/portfolio/`.
-- The `<base href>` stays `/` in source; the workflow rewrites it at deploy time from `BASE_HREF`.
-- On the future switch to `https://rportet.github.io/`, two values change: `BASE_HREF` in the workflow and `segmentCount` in `wwwroot/404.html`. Do not change them without being asked.
-- The Open Graph `og:url` and `og:image` in `wwwroot/index.html` are absolute URLs: update them together with `BASE_HREF` and `segmentCount` when switching to `https://rportet.github.io/`.
+- The site is served at `https://remy.portet.org/` from the user-site repository `rportet/rportet.github.io`. The custom domain is set in the repository's Pages settings; no `CNAME` file is needed because the site is published by a GitHub Actions workflow.
+- The `<base href>` is `/` in source and is deployed as is: the workflow no longer rewrites it.
+- `segmentCount` in `wwwroot/404.html` is `0` because the site is served at the domain root.
+- The Open Graph URLs in `wwwroot/index.html` are absolute: `og:url` is `https://remy.portet.org/`, while `og:image` deliberately stays on its `https://rportet.github.io/…` URL rather than the custom domain. Do not change either without being asked.

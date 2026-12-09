@@ -12,7 +12,7 @@
     "tags": [ "C#", "Blazor WebAssembly", "Bootstrap", "GitHub Actions" ],
     "image": null,
     "imageAlt": null,
-    "repositoryUrl": "https://github.com/rportet/portfolio",
+    "repositoryUrl": "https://github.com/rportet/rportet.github.io",
     "demoUrl": null,
     "context": {
       "fr": "Mon portfolio précédent, un site HTML/CSS réalisé pendant mes études, ne reflétait plus mon niveau. Je l'ai reconstruit avec une technologie que j'utilise en entreprise, en le pensant lui-même comme une démonstration : le dépôt est public, donc le code, l'historique des commits et les pull requests font partie du portfolio.",
