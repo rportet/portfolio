@@ -15,7 +15,7 @@ choice, explain the reasoning briefly in the pull request description.
 ## Tech stack
 
 - .NET 10, Blazor WebAssembly **standalone** (no server).
-- Bootstrap 5.3, **CSS only**. Do not use Bootstrap's JavaScript plugins (collapse, offcanvas, scrollspy…): interactivity is implemented in Blazor components (C#), with minimal JS interop only when the browser API requires it (localStorage, `data-bs-theme`, IntersectionObserver).
+- Bootstrap 5.3, **CSS only**. Do not use Bootstrap's JavaScript plugins (collapse, offcanvas, scrollspy…): interactivity is implemented in Blazor components (C#), with minimal JS interop only when the browser API requires it (localStorage, `data-bs-theme`, the scroll spy's section geometry read on scroll/resize and through a `ResizeObserver`).
 - Hosted on GitHub Pages, deployed by GitHub Actions (`.github/workflows/deploy.yaml`).
 - Tests (later): xUnit + bUnit in `tests/Portfolio.Tests`.
 
@@ -25,17 +25,19 @@ choice, explain the reasoning briefly in the pull request description.
 Portfolio.slnx
 docs/design-spec.md          → design specification (source of truth for visuals)
 src/Portfolio/
-├── Components/              → reusable components (ProjectCard, ExperienceCard, Tag…)
+├── Components/              → reusable components (ProjectCard, ExperienceCard, TagList…)
 ├── Layout/                  → MainLayout, SiteHeader, SiteFooter
 ├── Pages/                   → Home, ProjectDetail, NotFound
-├── Models/                  → C# records for content (Project, Experience, Education…)
-├── Services/                → IContentService and its JSON implementation
+├── Models/                  → C# records for content (Project, Experience, EducationStep…)
+├── Services/                → IContentService and its JSON implementation, ActiveSectionState
 ├── Resources/               → SharedResource.resx (fr, default) / SharedResource.en.resx
+├── Properties/              → launchSettings.json
 └── wwwroot/
     ├── data/                → content JSON files
     ├── css/                 → theme.css (design tokens), app.css (global styles)
+    ├── js/                  → JS interop modules (culture, theme, scrollspy)
     ├── fonts/               → self-hosted fonts
-    ├── images/
+    ├── lib/                 → vendored Bootstrap
     └── cv/
 ```
 

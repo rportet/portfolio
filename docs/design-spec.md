@@ -133,7 +133,7 @@ Tailles fluides avec `clamp()` entre 375 px et 1200 px. Valeurs en px pour mobil
 | Valeurs de la stack | Bricolage | 22 → 30 px | 700 | 1.1 (desktop) / 1.25 (mobile, une ligne par stack) | −0.02em | `--rp-fs-stack` |
 | Titre de card (expérience, projet) | Bricolage | 21 → 28 px | 700 | 1.1–1.15 | −0.02em | `--rp-fs-h3` (`h3`, `.h3`) |
 | Titre de timeline (formation) | Bricolage | 21 → 26 px | 700 | 1.15 | −0.02em | `h3` avec `--rp-fs-h3` |
-| Logo « rémy.portet » | Bricolage | 17 → 20 px | 800 | 1 | −0.02em | `.navbar-brand` |
+| Logo « rémy.portet » | Bricolage | 17 → 20 px | 800 | 1 | −0.02em | `.rp-logo` |
 | Accroche (lead) | Figtree | 16 → 19 px | 400 | 1.55 | 0 | `.lead` → `--rp-fs-lead` |
 | Texte courant | Figtree | 15 → 16 px | 400 | 1.55 | 0 | `--bs-body-font-size: 1rem`, `--bs-body-line-height: 1.55` |
 | Description dans une card | Figtree | 14 → 15 px | 400 | 1.55 | 0 | `.small` adaptée |
@@ -307,8 +307,8 @@ Grille : mobile-first, une colonne par défaut, passage en desktop à `lg`.
   - les liens d'ancre Formation · Expériences · Projets · Contact (Figtree 15/500, `gap: 28px`) ;
   - le **sélecteur de langue** : deux pilules dans un conteneur `--bs-tertiary-bg`, la langue active en fond `--bs-body-color` et texte `--bs-body-bg` (`role="group"`, `aria-pressed`) ;
   - le **bouton de thème** : rond de 36 px sur `--bs-tertiary-bg`, avec un cercle à moitié plein comme icône (`aria-label="Passer en thème sombre"`).
-- **Lien actif** : soulignement 2 px `--bs-primary`, décalé de 6 px, suivi au scroll (Scrollspy Bootstrap ou `IntersectionObserver` via JS interop).
-- **Mobile** : barre rayon 14 px, padding réduit. Logo à gauche ; à droite trois cibles de **44 × 44 px** : la langue (un seul bouton qui affiche la langue courante et bascule FR ↔ EN), le thème, et le menu (deux traits de 16 × 2 px sur `--bs-tertiary-bg`, rayon 10 px). Le menu ouvre un `offcanvas-top` ou un `collapse` avec les 4 ancres en grand (Bricolage 28/700). Il se ferme au clic sur un lien.
+- **Lien actif** : soulignement 2 px `--bs-primary`, décalé de 6 px, suivi au scroll par JS interop : position des sections (`getBoundingClientRect`) recalculée sur `scroll`, `resize` et via un `ResizeObserver`, sans le Scrollspy de Bootstrap.
+- **Mobile** : barre rayon 14 px, padding réduit. Logo à gauche ; à droite trois cibles de **44 × 44 px** : la langue (un seul bouton qui affiche la langue courante et bascule FR ↔ EN), le thème, et le menu (deux traits de 16 × 2 px sur `--bs-tertiary-bg`, rayon 10 px). Le menu ouvre un panneau `<nav>` sous la barre, affiché ou masqué par Blazor (`hidden`, `aria-expanded`, `aria-controls`), sans JavaScript Bootstrap, avec les 4 ancres en grand (Bricolage 28/700). Il se ferme au clic sur un lien ou avec Échap, et le focus revient au bouton menu.
 - Thème : lire `prefers-color-scheme` au premier chargement, mémoriser le choix dans `localStorage`, appliquer `data-bs-theme` sur `<html>` **avant** le démarrage de Blazor (script inline dans `index.html`) pour éviter un flash.
 
 ### 5.2 Hero en blocs (`<Hero>`)
@@ -317,7 +317,7 @@ Grille `row g-3` (gouttière 10 px en mobile).
 
 | Bloc | Colonnes | Contenu |
 |---|---|---|
-| Card de présentation | `col-12 col-lg-8` | Badge « Développeur informatique » (pilule `--bs-tertiary-bg`, pastille de 8 px `--bs-primary`), H1 « Rémy / Portet » sur deux lignes, accroche `.lead` |
+| Card de présentation | `col-12 col-lg-8` | Badge dont le texte vient de `profile.json` (champ `badge`, FR/EN) (pilule `--bs-tertiary-bg`, pastille de 8 px `--bs-primary`), H1 « Rémy / Portet » sur deux lignes, accroche `.lead` |
 | Card « Stack principale » | `col-12 col-lg-4` | Fond `--bs-primary`, texte `--rp-on-primary`. Surtitre, puis deux groupes « Web » / « Mobile » séparés par un filet `rgba(255,255,255,.35)` ; le surtitre est poussé en haut (`mt-auto` sur le contenu) |
 | 4 tuiles de lien | `col-6 col-lg-3` | GitHub ↗, LinkedIn ↗, E-mail ↗ sur `--rp-surface` avec bordure ; **CV (PDF) ↓** sur `--rp-accent-2` |
 
@@ -331,11 +331,11 @@ Grille `row g-3` (gouttière 10 px en mobile).
 
 ### 5.4 Timeline de formation (`<EducationTimeline>`)
 
-- **Desktop** : frise **horizontale chronologique** (de gauche à droite : Bac 2022 → CPGE 2022–2023 → BUT 2023–2026), en `row row-cols-3`. Une ligne de 2 px `--rp-border-dashed` passe sous les points (positionnée en absolu à `top: 7px`).
+- **Desktop** : frise **horizontale chronologique** (de gauche à droite : Bac 2022 → CPGE 2022–2023 → BUT 2023–2026), en liste flex (`<ol class="d-flex flex-column-reverse flex-lg-row">`), chaque étape en `flex: 1 1 0`. Une ligne de 2 px `--rp-border-dashed` passe sous les points (positionnée en absolu à `top: 7px`).
   - Point de 16 px : Bac = cercle vide, bordure 2 px `--rp-timeline-dot-muted` ; CPGE = disque `--bs-body-color` ; BUT = disque `--bs-primary` (étape la plus récente).
   - Contenu : date (Figtree 14/600, `--bs-secondary-color`), titre (Bricolage 26/700), sous-titre (15 px secondaire).
-  - **Ligne discrète du Bac** : pas de titre Bricolage, uniquement « Bac général maths-physique » en 16 px `--bs-secondary-color`.
-- **Mobile** : timeline **verticale, la plus récente en haut** (BUT → CPGE → Bac). On utilise `flex-column-reverse` sur le même balisage, ou `order-*`. Ligne verticale 2 px à gauche, points de 14 px, le Bac réduit à une ligne de 14 px avec un point de 10 px.
+  - **Ligne discrète du Bac** : pas de titre Bricolage ni de `h3` ; titre en `--rp-fs-compact` (14 → 16 px) `--bs-secondary-color`, puis sous-titre (établissement) plus petit en `--rp-fs-meta` (13 → 14 px), sous le titre.
+- **Mobile** : timeline **verticale, la plus récente en haut** (BUT → CPGE → Bac). On utilise `flex-column-reverse` sur le même balisage, ou `order-*`. Ligne verticale 2 px à gauche, points de 14 px, le Bac en version réduite avec un point de 10 px : date à gauche, titre et sous-titre empilés à droite.
 - Sémantique : `<ol>` avec un `<li>` par étape, et des `<time>` pour les dates.
 
 ### 5.5 Card d'expérience (`<ExperienceCard>`)
