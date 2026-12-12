@@ -98,4 +98,4 @@ For any change to configuration, infrastructure, build, deployment or dependenci
 - The site is served at `https://remy.portet.org/` from the user-site repository `rportet/rportet.github.io`. The custom domain is set in the repository's Pages settings; no `CNAME` file is needed because the site is published by a GitHub Actions workflow.
 - The `<base href>` is `/` in source and is deployed as is: the workflow no longer rewrites it.
 - `segmentCount` in `wwwroot/404.html` is `0` because the site is served at the domain root.
-- The Open Graph URLs in `wwwroot/index.html` are absolute: `og:url` is `https://remy.portet.org/`, while `og:image` deliberately stays on its `https://rportet.github.io/…` URL rather than the custom domain. Do not change either without being asked.
+- The Open Graph URLs in `wwwroot/index.html` are absolute: `og:url` is `https://remy.portet.org/`, while `og:image` is `https://rportet.github.io/og-image.png`: it deliberately stays on the `rportet.github.io` domain rather than the custom domain. Do not change either without being asked.
